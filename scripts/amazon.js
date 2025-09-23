@@ -63,14 +63,9 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 const addedMessageTimeouts = {};
 
-document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
-  button.addEventListener('click',()=>{
-    
-    const productId=button.dataset.productId;
-
-
-    let matchingItem;
-
+function addToCart(productId){
+  let matchingItem;
+  
     cart.forEach((item)=>{
       if(productId===item.productId){
         matchingItem=item;
@@ -91,18 +86,21 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
         quantity: quantity
       });
     } 
+}
 
-    let cartQuantity=0;
+function updateCartQunatity(){
+  let cartQuantity=0;
 
     cart.forEach((item)=>{
       cartQuantity+= item.quantity 
     })
     
     document.querySelector('.js-cart-quantity').
-      innerHTML=cartQuantity  ;
+      innerHTML=cartQuantity ;
+}
 
-    
-    const addMessage=document.querySelector(
+function timeOut(productId){
+  const addMessage=document.querySelector(
       `.js-added-to-cart-${productId}`
     );
 
@@ -118,6 +116,18 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
       addMessage.classList.remove('added-to-cart-visible');
     },2000);
 
-    addedMessageTimeouts[productId] =timeoutId;
+  addedMessageTimeouts[productId] =timeoutId;
+}
+
+document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
+  button.addEventListener('click',()=>{
+    
+    const productId=button.dataset.productId;
+
+    addToCart(productId);
+    updateCartQunatity();
+    timeOut(productId);
+    
+    
   });
 });
