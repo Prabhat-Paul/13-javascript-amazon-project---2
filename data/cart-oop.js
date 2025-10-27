@@ -1,107 +1,107 @@
 function Cart(localStorageKey) {
   const cart = {
-  cartItems: undefined,
+    cartItems: undefined,
 
-  loadFromStorage(){
-    this.cartItems =JSON.parse(localStorage.getItem(localStorageKey));
+    loadFromStorage(){
+      this.cartItems =JSON.parse(localStorage.getItem(localStorageKey));
 
-    if(!this.cartItems){
-      this.cartItems= [{
-        productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-        quantity:2,
-        deliveryOptionId:'1'
-      },{
-        productId:'15b6fc6f-327a-4ec4-896f-486349e85a3d',
-        quantity:1,
-        deliveryOptionId:'2'
-      }];
-    };
-  },
+      if(!this.cartItems){
+        this.cartItems= [{
+          productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+          quantity:2,
+          deliveryOptionId:'1'
+        },{
+          productId:'15b6fc6f-327a-4ec4-896f-486349e85a3d',
+          quantity:1,
+          deliveryOptionId:'2'
+        }];
+      };
+    },
 
-  saveToStorage(){
-    localStorage.setItem(localStorageKey,JSON.stringify(this.cartItems));
-  },
+    saveToStorage(){
+      localStorage.setItem(localStorageKey,JSON.stringify(this.cartItems));
+    },
 
-  addToCart(productId){
-  
-    let matchingItem;
+    addToCart(productId){
     
-    this.cartItems.forEach((cartItem)=>{
-      if(productId===cartItem.productId){
-        matchingItem=cartItem;
-      }
-    });
-
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-
-    const quantity=quantitySelector ? Number(quantitySelector.value) : 1;
-
-    if(matchingItem){
-      // matchingItem.quantity+=1;
-      matchingItem.quantity+=quantity;
-    } else {
-      this.cartItems.push({
-        productId: productId,
-        quantity: 1,
-        quantity: quantity,
-        deliveryOptionId: '1'
+      let matchingItem;
+      
+      this.cartItems.forEach((cartItem)=>{
+        if(productId===cartItem.productId){
+          matchingItem=cartItem;
+        }
       });
-    } 
-    this.saveToStorage();
-  },
 
-  removeFromCart(productId){
-    const newCart=[];
+      const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
-    this.cartItemst.forEach((cartItem)=>{
-      if((cartItem.productId) !== productId){
-        newCart.push(cartItem);
-      }
-    });
+      const quantity=quantitySelector ? Number(quantitySelector.value) : 1;
 
-    this.cartItemst = newCart;
+      if(matchingItem){
+        // matchingItem.quantity+=1;
+        matchingItem.quantity+=quantity;
+      } else {
+        this.cartItems.push({
+          productId: productId,
+          quantity: 1,
+          quantity: quantity,
+          deliveryOptionId: '1'
+        });
+      } 
+      this.saveToStorage();
+    },
 
-    this.saveToStorage();
-  },
+    removeFromCart(productId){
+      const newCart=[];
 
-  calculateCartQuantity(){
-    let cartQuantity = 0;
+      this.cartItemst.forEach((cartItem)=>{
+        if((cartItem.productId) !== productId){
+          newCart.push(cartItem);
+        }
+      });
 
-    this.cartItems.forEach((cartItem)=>{
-      cartQuantity+= cartItem.quantity 
-    });
+      this.cartItemst = newCart;
 
-    return cartQuantity;
-  },
+      this.saveToStorage();
+    },
 
-  updateQuantity(productId,newQuantity){
-    let matchingItem;
+    calculateCartQuantity(){
+      let cartQuantity = 0;
 
-    this.cartItems.forEach((cartItem)=>{
-      if(productId===cartItem.productId){
-        matchingItem = cartItem
-      }
-    });
-    
-    matchingItem.quantity = newQuantity;
+      this.cartItems.forEach((cartItem)=>{
+        cartQuantity+= cartItem.quantity 
+      });
 
-    this.saveToStorage();
-  },
+      return cartQuantity;
+    },
 
-  updateDeliveryOption(productId,deliveryOptionId){
-    let matchingItem;
-    
-    this.cartItems.forEach((cartItem)=>{
-      if(productId===cartItem.productId){
-        matchingItem=cartItem;
-      }
-    });
+    updateQuantity(productId,newQuantity){
+      let matchingItem;
 
-    matchingItem.deliveryOptionId= deliveryOptionId;
+      this.cartItems.forEach((cartItem)=>{
+        if(productId===cartItem.productId){
+          matchingItem = cartItem
+        }
+      });
+      
+      matchingItem.quantity = newQuantity;
 
-    this.saveToStorage();
+      this.saveToStorage();
+    },
 
-  }
+    updateDeliveryOption(productId,deliveryOptionId){
+      let matchingItem;
+      
+      this.cartItems.forEach((cartItem)=>{
+        if(productId===cartItem.productId){
+          matchingItem=cartItem;
+        }
+      });
+
+      matchingItem.deliveryOptionId= deliveryOptionId;
+
+      this.saveToStorage();
+
+    }
   };
 
   return cart;
