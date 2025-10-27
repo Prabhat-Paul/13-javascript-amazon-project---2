@@ -1,14 +1,14 @@
 class Cart {
   cartItems ; //any class assigned by(=) and end by(;)
-  localStorageKey ;
+  #localStorageKey ; // using # to transform it into a private prop.
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   }// Constructor is basically a set-up code for every object.
 
-  loadFromStorage(){
-    this.cartItems =JSON.parse(localStorage.getItem(this.localStorageKey));
+  #loadFromStorage(){
+    this.cartItems =JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if(!this.cartItems){
       this.cartItems= [{
@@ -24,7 +24,7 @@ class Cart {
   }
 
   saveToStorage(){
-    localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems));
   }
 
   addToCart(productId){
@@ -111,7 +111,6 @@ class Cart {
 
 const cart = new Cart('cart-oop');//Instance:this object created from Cart class
 const businessCart = new Cart('cart-business');//Instance
-
 
 
 console.log(cart);
