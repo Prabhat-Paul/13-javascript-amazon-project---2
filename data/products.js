@@ -34,6 +34,27 @@ class Product {
   getPrice(){
     return `$${formatCurrency(this.priceCents)}`;
   }
+
+  extraInfoHTML() {
+    return '';
+  }
+}
+
+class Clothing extends Product { //extends use for inherit
+  sizeChartLink;
+
+  constructor(productDetails) {
+    super(productDetails)//this calls the parent classes constructor
+    this.sizeChartLink = productDetails.sizeChartLink
+  }
+
+  extraInfoHTML() {//here we override this method in child class(Mehtod overriding)
+    return `
+      <a href="${this.sizeChartLink}" target="_blank">
+      Size chart
+      </a>
+    `;
+  }
 }
 
 export const products = [
@@ -716,5 +737,8 @@ export const products = [
     priceCents: 2999
   }
 ].map((productDetails)=>{
+  if(productDetails.type === 'clothing') {
+    return new Clothing(productDetails);
+  }
   return new Product(productDetails);
 });
