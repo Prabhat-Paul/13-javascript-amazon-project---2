@@ -57,6 +57,23 @@ class Clothing extends Product { //extends use for inherit
   }
 }
 
+/*const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());*/
+
+/*function logThis(){
+  console.log(this);
+}
+logThis();
+logThis.call('hello');
+
+
+const object2 ={
+  method: ()=>{// this doesnt save the arrow function value it save the value outside of arrow function.
+    console.log(this);
+  }
+}*/
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
