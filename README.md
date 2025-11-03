@@ -1,5 +1,5 @@
 <p>
-  Amazon Clone (JavaScript Project)
+  <b>Amazon Clone (JavaScript Project)</b>
 
 This project is a front-end implementation of a simplified Amazon e-commerce clone built using HTML, CSS, and vanilla JavaScript (ES6 modules).
 It demonstrates key e-commerce functionalities such as dynamic cart management, checkout and payment summaries, order storage, and API-based order creation.
