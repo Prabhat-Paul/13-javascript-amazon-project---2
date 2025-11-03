@@ -1,19 +1,7 @@
-/*
-export const orders = JSON.parse(localStorage.getItem('orders')) || [];
-
-export function addOrder(order) {
-  orders.unshift(order);
-  saveToStorage();
-}
-
-function saveToStorage() {
-  localStorage.setItem('orders', JSON.stringify(orders));
-}
-*/
-
 import { getProduct, loadProductsFetch } from './products.js';
 import { formatCurrency } from '../scripts/utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+
 
 export const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
@@ -29,7 +17,7 @@ function saveToStorage() {
 export function renderOrdersHTML() {
   let ordersHTML = '';
 
-  if (orders.length === 0) {
+  if (orders.length === 0 || orders ===undefined) {
     ordersHTML = `
       <div class="empty-orders-message">
        <p> <b>No orders yet.</b> </p>
@@ -63,17 +51,21 @@ export function renderOrdersHTML() {
             ${generateProductsHTML(order)}
           </div>
         </div>
+        
       `;
     });
   }
 
   document.querySelector('.js-orders-grid').innerHTML = ordersHTML;
+
+  updateCartQuantityOnOrdersPage();
+  
 }
 
 function generateProductsHTML(order) {
   let productsHTML = '';
 
-  order.products.forEach((productDetails) => {
+  (order.products || order.cart || []).forEach((productDetails) => {
     const product = getProduct(productDetails.productId);
     
     if (!product) {
@@ -116,6 +108,16 @@ function generateProductsHTML(order) {
   return productsHTML;
 }
 
+function updateCartQuantityOnOrdersPage() {
+  // Update cart quantity in the header on orders page
+  const cartQuantityElement = document.querySelector('.js-cart-quantity');
+  if (cartQuantityElement) {
+    const cartFromStorage = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartQuantity = cartFromStorage.reduce((total, item) => total + item.quantity, 0);
+    cartQuantityElement.innerHTML = cartQuantity;
+  }
+}
+
 // Initialize function to load and render orders
 export function initOrders() {
   loadProductsFetch().then(() => {
@@ -126,4 +128,5 @@ export function initOrders() {
 // Auto-run only if the orders-grid element exists (on orders.html page)
 if (document.querySelector('.js-orders-grid')) {
   initOrders();
+  
 }

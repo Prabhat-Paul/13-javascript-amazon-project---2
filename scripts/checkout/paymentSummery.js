@@ -1,8 +1,9 @@
-import {cart} from '../../data/cart.js';
+import {cart, clearCart, calculateCartQuantity} from '../../data/cart.js';
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOptions.js';
 import {formatCurrency} from '../utils/money.js';
 import { addOrder } from '../../data/orders.js';
+import { updateCartQuantity } from './orderSummery.js';
 
 export function renderPaymentSummery(){
   let productpriceCents = 0;
@@ -20,13 +21,15 @@ export function renderPaymentSummery(){
   const taxCents = totalBeforeTaxCents * 0.1;
   const totalCents = totalBeforeTaxCents + taxCents;
 
+  const cartNumber = calculateCartQuantity();
+
   const paymentSummeryHTML = `
     <div class="payment-summary-title">
       Order Summary
     </div>
 
     <div class="payment-summary-row">
-      <div>Items (3):</div>
+      <div>Items(${cartNumber}):</div>
       <div class="payment-summary-money">
         $${formatCurrency(productpriceCents)}
       </div>
@@ -63,6 +66,7 @@ export function renderPaymentSummery(){
     <button class="place-order-button button-primary js-place-order">
       Place your order
     </button>
+    
   `;
 
   document.querySelector('.js-payment-summery').innerHTML = paymentSummeryHTML;
@@ -81,6 +85,29 @@ export function renderPaymentSummery(){
 
       const order = await response.json();
       addOrder(order);
+
+      clearCart();
+
+      updateCartQuantity();
+
+      document.querySelector('.js-payment-summery').innerHTML = `
+        <div class="payment-summary-title">
+          Order Summary
+        </div>
+        <div class="payment-summary-row">
+          <div>Items (0):</div>
+          <div class="payment-summary-money">$0.00</div>
+        </div>
+        <div class="payment-summary-row">
+          <div>Shipping &amp; handling:</div>
+          <div class="payment-summary-money">$0.00</div>
+        </div>
+        <div class="payment-summary-row total-row">
+          <div>Order total:</div>
+          <div class="payment-summary-money">$0.00</div>
+        </div>
+        
+      `;
 
     } catch(error) {
       console.log('Unexpected error. try again');

@@ -5,6 +5,17 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions,getDeliveryOption} from '../../data/deliveryOptions.js';
 import { renderPaymentSummery } from './paymentSummery.js';
 
+export function updateCartQuantity(){
+  let cartQuantity = calculateCartQuantity();
+  
+  const returnLink = document.querySelector('.js-return-to-home-link');
+
+  if(returnLink){
+    returnLink.innerHTML = `${cartQuantity} items`;
+  }
+}
+
+
 export function renderOrderSummary(){
 
   let cartSummaryHTML='';
@@ -139,17 +150,6 @@ export function renderOrderSummary(){
       renderPaymentSummery();
     });
   });
-
-
-  function updateCartQuantity(){
-    let cartQuantity = calculateCartQuantity();
-    
-    const returnLink = document.querySelector('.js-return-to-home-link');
-
-    if(returnLink){
-      returnLink.innerHTML = `${cartQuantity} items`;
-    }
-  }
 
   updateCartQuantity();
 
